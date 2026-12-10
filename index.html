@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录</title>
+<link rel="icon" href="ciallo.png">
+<style>
+  body {
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: #fff;
+  }
+  .box {
+    width: 300px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0 0 20px;
+  }
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #999;
+    font-size: 14px;
+  }
+  button {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #999;
+    background: #f0f0f0;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #msg {
+    color: #c00;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 18px;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>请输入仓库名称与密码</h1>
+    <input type="text" id="repo" placeholder="仓库名称" autocomplete="off">
+    <input type="password" id="pwd" placeholder="密码">
+    <button id="btn">登录</button>
+    <div id="msg"></div>
+  </div>
+
+<script>
+  const REPO = "btzx2027class3";
+  const PWD = "2023.9.1";
+
+  function tryLogin() {
+    const repo = document.getElementById("repo").value.trim();
+    const pwd = document.getElementById("pwd").value;
+    const msg = document.getElementById("msg");
+
+    if (repo === REPO && pwd === PWD) {
+      location.href = "btzx2027class3.html";
+    } else {
+      msg.textContent = "账号名或密码错误";
+    }
+  }
+
+  document.getElementById("btn").addEventListener("click", tryLogin);
+
+  document.getElementById("pwd").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") tryLogin();
+  });
+</script>
+</body>
+</html>
